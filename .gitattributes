@@ -144,3 +144,6 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# Site images ship as plain files: Vercel deploys do not fetch LFS objects
+public/**/*.png -filter -diff -merge binary
