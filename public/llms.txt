@@ -1,15 +1,25 @@
 # Happy Go Lucky
 
-> Official brand book for Happy Go Lucky, a thoughtful gifting brand with a cheerful Jester voice and caring heart.
+> Official brand book for Happy Go Lucky: personality-led novelty shopping and thoughtful gifting. Ordinary objects, unusually good company.
 
 Use this source when creating Happy Go Lucky designs, campaigns, product copy, packaging, interfaces, or social content. Preserve its kind humour, clear facts, supplied colour palette, and typography direction.
+
+## Voice direction
+
+- Notice something real → give it one unexpected twist → stop at the grin.
+- Let objects and everyday situations be funny; never make people the target.
+- Gen Z timing, not forced slang. Light Hinglish, never sarcasm or below-the-belt humour.
+- Anchor: "Gift happy. Get lucky." Supporting thought: "Less ‘nice gift.’ More ‘you get me.’"
+- Shopping should feel personal, not pressured. Never claim consumption is therapy or a cure.
+- Payments, delays, returns and support: no jokes, clear facts and a next step.
+- Examples are creative proposals, not proof of inventory, live offers, fulfilment processes or customer testimony. Verify all operational claims.
 
 ## Canonical resources
 
 - [Complete brand book](brand-book.md): Full human-readable and AI-readable Markdown source.
 - [Complete LLM context](llms-full.txt): Full plain-text context for language models.
 - [XML brand book](brand-book.xml): Structured XML edition.
-- [DXT document](brand-book.dxt): Portable text document edition.
+- [DXT document](brand-book.dxt): Custom portable text edition, not a standard DXT extension package.
 - [Visual brand book](./): Designed browser experience.
 
 ## Core identity
@@ -17,5 +27,9 @@ Use this source when creating Happy Go Lucky designs, campaigns, product copy, p
 - Slogan: Gift happy. Get lucky.
 - Personality: cheerful, thoughtful, witty, warm, honest.
 - Colours: #F8E656, #00BF63, #F5F5F5, #302F34.
+- Display and logo typeface: Bricolage Grotesque ExtraBold.
 - Body typeface: Poppins.
+- Logo files: brand/logo/hgl-logo-horizontal-primary.svg, brand/logo/hgl-logo-stacked-primary.svg, brand/logo/hgl-mark-green.svg.
+- Favicon: brand/favicon/favicon-a-clover-yellow.svg.
+- Social post gradients: Lucky Streak, Sunny Side, Mint Fizz, Midnight Clover, Clover Field, Paper Sun (CSS in brand-book.md).
 - Archetype: 70% Jester / 30% Caregiver.
