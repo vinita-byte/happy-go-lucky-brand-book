@@ -35,6 +35,8 @@ a { color: inherit; text-decoration: none; }
 .hero-intro { font-size: 18px; max-width: 520px; line-height: 1.6; margin: 38px 0; font-weight: 500; }
 .chapter-link { align-self: flex-start; border-bottom: 2px solid var(--ink); font-size: 12px; font-weight: 700; padding-bottom: 8px; margin-bottom: 30px; }
 .chapter-link span { margin-left: 16px; }
+
+.author-row a { border-bottom: 1.5px solid currentColor; }
 .author-row { display: flex; gap: 50px; border-top: 1.5px solid var(--ink); padding-top: 18px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
 .hero-art { position: relative; display: grid; place-items: center; min-height: 520px; }
 .hero-sticker { position: relative; z-index: 1; width: min(100%, 540px); background: var(--cloud); border: 2.5px solid var(--ink); border-radius: 34px; padding: clamp(28px, 4vw, 52px); transform: rotate(-3deg); box-shadow: 14px 16px 0 rgba(48,47,52,.16); }
@@ -116,7 +118,7 @@ section { padding: 100px 6vw; }
 .type-specimen { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; border-top: 2px solid var(--ink); padding-top: 60px; }
 .display-type { font-family: var(--display); font-variation-settings: 'wdth' 75; font-weight: 800; font-size: clamp(56px, 7vw, 108px); line-height: .9; letter-spacing: -.02em; }
 .display-type span { color: var(--green); }
-.type-specimen > div > p:last-child { max-width: 500px; line-height: 1.7; }
+.type-specimen > div > p:not(.eyebrow) { max-width: 500px; line-height: 1.7; }
 .body-type { font-size: 38px; line-height: 1.2; font-weight: 700; margin: 38px 0 20px; }
 .alphabet { font-weight: 800; font-size: 29px; line-height: 1.5; margin-top: 50px; }
 .logo-section { background: var(--yellow); }
@@ -139,7 +141,27 @@ section { padding: 100px 6vw; }
 .round-stamp b { font-family: var(--display); font-variation-settings: 'wdth' 75; font-size: 24px; max-width: 150px; line-height: 1; }
 .round-stamp small { max-width: 130px; font-size: 8px; letter-spacing: .08em; margin-top: 9px; }
 .logo-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; font-size: 13px; line-height: 1.6; }
-.downloads { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 28px; font-size: 11px; }
+.kit { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; margin-top: 56px; background: var(--ink); color: var(--cloud); border-radius: var(--radius); padding: 44px; scroll-margin-top: 90px; }
+.kit .eyebrow { color: var(--yellow); }
+.kit h3 { font-family: var(--display); font-variation-settings: 'wdth' 75; font-weight: 800; font-size: clamp(34px, 4vw, 56px); line-height: .95; margin: 10px 0 16px; }
+.kit-copy > p:last-child { line-height: 1.7; font-size: 14px; opacity: .85; margin: 0; }
+.kit-buttons { display: grid; gap: 12px; }
+.kit-buttons a { display: flex; flex-direction: column; gap: 3px; border: 2px solid var(--cloud); border-radius: 16px; padding: 16px 20px; transition: transform .15s, background .15s; }
+.kit-buttons a span { font-weight: 800; font-size: 17px; }
+.kit-buttons a small { font-size: 12px; opacity: .75; }
+.kit-buttons a:hover { transform: translateY(-2px); background: rgba(245,245,245,.08); }
+.kit-buttons a.kit-main { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.kit-buttons a.kit-main:hover { background: var(--green); border-color: var(--green); }
+.kit-buttons a::after { content: '↓'; position: absolute; }
+.kit-buttons a { position: relative; padding-right: 48px; }
+.kit-buttons a::after { right: 20px; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 20px; }
+.font-dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.font-dl a { border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 700; }
+.font-dl a::after { content: ' ↓'; }
+.font-dl a:hover { background: var(--ink); color: var(--yellow); }
+.favicon-links { margin-top: auto; display: flex; gap: 14px; }
+.edition a.kit-link { background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 6px 12px; }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; font-size: 11px; }
 .downloads b { margin-right: 8px; text-transform: uppercase; letter-spacing: .12em; }
 .downloads a { border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 13px; font-weight: 700; text-transform: capitalize; }
 .downloads a:hover { background: var(--ink); color: var(--yellow); }
@@ -156,7 +178,7 @@ section { padding: 100px 6vw; }
 .favicon-grid h4 { margin: 0; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
 .favicon-grid h4 em { font-style: normal; font-size: 9px; letter-spacing: .14em; background: var(--green); color: var(--ink); align-self: flex-start; padding: 4px 8px; border-radius: 999px; }
 .favicon-grid p { font-size: 12px; line-height: 1.6; margin: 8px 0 18px; }
-.favicon-grid a { margin-top: auto; font-size: 11px; font-weight: 700; border-bottom: 1.5px solid var(--ink); align-self: flex-start; }
+.favicon-grid a { font-size: 11px; font-weight: 700; border-bottom: 1.5px solid var(--ink); align-self: flex-start; }
 .gradients { background: var(--cloud); }
 .gradient-head { display: grid; grid-template-columns: 1fr .7fr; gap: 6vw; align-items: end; margin-bottom: 56px; }
 .gradient-head h2 { font-size: clamp(48px, 6vw, 92px); }
@@ -238,6 +260,7 @@ footer h2 span { color: var(--yellow); }
 .footer-bottom { border-top: 1px solid #666; margin-top: 90px; padding-top: 28px; display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 
 @media (max-width: 900px) {
+  .kit { grid-template-columns: 1fr; padding: 32px; }
   .action-heading { grid-template-columns: 1fr; gap: 24px; }
   .nav-links { display: none; }
   .hero, .manifesto-grid, .story-grid, .voice-head, .visual-heading, .type-specimen, .packaging { grid-template-columns: 1fr; }
@@ -254,6 +277,8 @@ footer h2 span { color: var(--yellow); }
 }
 
 @media (max-width: 600px) {
+  .kit { padding: 24px; gap: 24px; }
+  .kit-buttons a span { font-size: 15px; }
   .touchpoint-grid, .care-strip, .tone-meter > div { grid-template-columns: 1fr; }
   .touchpoint-grid article { padding: 28px; }
   .tone-meter > div { gap: 10px; }

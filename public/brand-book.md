@@ -1,7 +1,7 @@
 # Happy Go Lucky — Brand Book
 
 **Edition:** October 25, 2026  
-**Created by:** @Vinita Mathreja  
+**Created by:** WhatTheWeb (https://whattheweb.co.in)  
 **Primary slogan:** **Gift happy. Get lucky.**
 
 ---
@@ -359,6 +359,18 @@ Keep clear space on every side equal to the height of the “o” in “Go”.
 | D | “hgl” monogram on Lucky Yellow. Gets busy below 24px. | `/brand/favicon/favicon-d-hgl-yellow.svg` |
 
 PNG fallbacks for option A: `/favicon-32.png`, `/apple-touch-icon.png` (180px) and `/icon-512.png`.
+
+## Downloads
+
+| File | What is inside |
+|---|---|
+| `/downloads/hgl-brand-kit.zip` | Everything: all 12 logo files as SVG and transparent PNG, the four favicon sets (SVG, ICO, PNG at 16, 32, 48, 180, 192 and 512px) and both brand fonts with their licences. |
+| `/downloads/hgl-logo-kit.zip` | Logos and favicons only. |
+| `/downloads/hgl-fonts.zip` | Bricolage Grotesque and Poppins, SIL Open Font License 1.1. |
+| `/downloads/BricolageGrotesqueCondensed-ExtraBold.ttf` | The exact logo and headline cut (weight 800, width 75) as a static font for Canva, Word and Keynote. |
+| `/downloads/BricolageGrotesque-Variable.ttf` | The full variable family for Figma, Illustrator and InDesign. Set ExtraBold, Width 75, Optical size 96. |
+
+Single PNG logos live next to the SVGs in `/brand/logo/png/`. Both fonts are free under the SIL Open Font License, so they can be shared with printers and agencies.
 
 ## Correct use
 

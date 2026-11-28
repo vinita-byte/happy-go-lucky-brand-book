@@ -147,3 +147,6 @@
 
 # Site images ship as plain files: Vercel deploys do not fetch LFS objects
 public/**/*.png -filter -diff -merge binary
+public/**/*.zip -filter -diff -merge binary
+public/**/*.ttf -filter -diff -merge binary
+public/**/*.ico -filter -diff -merge binary

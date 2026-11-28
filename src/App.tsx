@@ -73,6 +73,15 @@ function SectionLabel({ number, children }: { number: string; children: React.Re
   )
 }
 
+const logoFiles = [
+  'logo-horizontal-primary', 'logo-stacked-primary',
+  'logo-horizontal-reverse', 'logo-stacked-reverse',
+  'logo-horizontal-on-green', 'logo-stacked-on-green',
+  'logo-horizontal-on-yellow', 'logo-stacked-on-yellow',
+  'logo-horizontal-mono-ink', 'logo-stacked-mono-ink',
+  'mark-green', 'mark-ink',
+]
+
 function App() {
   const publicAsset = (file: string) => `${import.meta.env.BASE_URL}${file}`
 
@@ -92,6 +101,7 @@ function App() {
         <div className="edition">
           <a href={publicAsset('brand-book.md')}>Markdown</a>
           <a href={publicAsset('llms.txt')}>AI index</a>
+          <a className="kit-link" href="#downloads">Brand kit ↓</a>
         </div>
       </nav>
 
@@ -103,7 +113,7 @@ function App() {
           <a className="chapter-link" href="#application">Meet the voice. It has things to say. <span aria-hidden="true">↗</span></a>
           <div className="author-row">
             <span>Oct 25, 2026</span>
-            <span>Made with care by @Vinita Mathreja</span>
+            <span>Made with care by <a href="https://whattheweb.co.in" target="_blank" rel="noopener">WhatTheWeb</a></span>
           </div>
         </div>
         <div className="hero-art">
@@ -219,12 +229,19 @@ function App() {
             <p className="eyebrow dark">DISPLAY + LOGO · BRICOLAGE GROTESQUE</p>
             <div className="display-type">Big joy.<br /><span>Zero fuss.</span></div>
             <p>ExtraBold, slightly condensed. The same face draws the wordmark, so every headline already sounds like the logo. Its little ink traps keep it playful, never childish.</p>
+            <div className="font-dl">
+              <a href={publicAsset('downloads/BricolageGrotesqueCondensed-ExtraBold.ttf')} download>Logo cut · TTF</a>
+              <a href={publicAsset('downloads/BricolageGrotesque-Variable.ttf')} download>Full family · variable TTF</a>
+            </div>
           </div>
           <div>
             <p className="eyebrow dark">BODY + UI · POPPINS</p>
             <div className="body-type">Clear enough for every Lucky One.</div>
             <p>Poppins keeps details friendly, readable and fuss-free—from product names to payment facts.</p>
             <div className="alphabet">Aa Bb Cc Dd Ee<br />0123456789 ₹?!</div>
+            <div className="font-dl">
+              <a href={publicAsset('downloads/hgl-fonts.zip')} download>Both fonts · ZIP</a>
+            </div>
           </div>
         </div>
       </section>
@@ -250,13 +267,32 @@ function App() {
           <p><b>MINIMUM SIZE</b> Horizontal 24 px tall. Stacked 64 px tall. Clover 16 px. Clear space all round equals the height of the “o” in Go.</p>
           <p><b>DON’T</b> Stretch it, outline it, add shadows or put it on a busy photo. Only “Go” and the clover get the lucky colour.</p>
         </div>
-        <div className="downloads">
-          <b>Download SVG</b>
-          {['horizontal-primary', 'stacked-primary', 'horizontal-reverse', 'horizontal-on-green', 'horizontal-on-yellow', 'horizontal-mono-ink'].map((v) => (
-            <a key={v} href={publicAsset(`brand/logo/hgl-logo-${v}.svg`)} download>{v.replace(/-/g, ' ')}</a>
-          ))}
-          <a href={publicAsset('brand/logo/hgl-mark-green.svg')} download>clover mark</a>
+        <div className="kit" id="downloads">
+          <div className="kit-copy">
+            <p className="eyebrow">THE BRAND KIT</p>
+            <h3>Everything, in one download.</h3>
+            <p>All 12 logo files as SVG and transparent PNG, four favicon sets (SVG, ICO and PNG from 16 to 512 px), and both brand fonts with their free licence. A short README in each folder says which file goes where.</p>
+          </div>
+          <div className="kit-buttons">
+            <a className="kit-main" href={publicAsset('downloads/hgl-brand-kit.zip')} download>
+              <span>Full brand kit</span><small>Logos, favicons, fonts · ZIP · 1.3 MB</small>
+            </a>
+            <a href={publicAsset('downloads/hgl-logo-kit.zip')} download>
+              <span>Logos + favicons</span><small>SVG, PNG, ICO · ZIP · 0.6 MB</small>
+            </a>
+            <a href={publicAsset('downloads/hgl-fonts.zip')} download>
+              <span>Fonts only</span><small>Bricolage Grotesque + Poppins · ZIP · 0.6 MB</small>
+            </a>
+          </div>
         </div>
+        {(['svg', 'png'] as const).map((ext) => (
+          <div className="downloads" key={ext}>
+            <b>Single {ext.toUpperCase()}</b>
+            {logoFiles.map((v) => (
+              <a key={v} href={publicAsset(`brand/logo/${ext === 'png' ? 'png/' : ''}hgl-${v}.${ext}`)} download>{v.replace(/^logo-/, '').replace(/-/g, ' ')}</a>
+            ))}
+          </div>
+        ))}
 
         <div className="favicon-block">
           <h3>Favicon options</h3>
@@ -271,7 +307,10 @@ function App() {
                 </div>
                 <h4>{f.name}{f.pick && <em>LIVE ON THIS SITE</em>}</h4>
                 <p>{f.note}</p>
-                <a href={publicAsset(`brand/favicon/${f.file}`)} download>Download SVG</a>
+                <div className="favicon-links">
+                  <a href={publicAsset(`brand/favicon/${f.file}`)} download>SVG</a>
+                  <a href={publicAsset('downloads/hgl-logo-kit.zip')} download>All sizes + ICO</a>
+                </div>
               </article>
             ))}
           </div>

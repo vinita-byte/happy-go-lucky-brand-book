@@ -31,5 +31,7 @@ Use this source when creating Happy Go Lucky designs, campaigns, product copy, p
 - Body typeface: Poppins.
 - Logo files: brand/logo/hgl-logo-horizontal-primary.svg, brand/logo/hgl-logo-stacked-primary.svg, brand/logo/hgl-mark-green.svg.
 - Favicon: brand/favicon/favicon-a-clover-yellow.svg.
+- Downloadable brand kit (logos, favicons, fonts): downloads/hgl-brand-kit.zip. Fonts only: downloads/hgl-fonts.zip. Logo font file: downloads/BricolageGrotesqueCondensed-ExtraBold.ttf.
+- Created by WhatTheWeb (https://whattheweb.co.in).
 - Social post gradients: Lucky Streak, Sunny Side, Mint Fizz, Midnight Clover, Clover Field, Paper Sun (CSS in brand-book.md).
 - Archetype: 70% Jester / 30% Caregiver.
