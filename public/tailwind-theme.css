@@ -1,0 +1,20 @@
+/* Happy Go Lucky theme for Tailwind CSS v4. Paste after @import 'tailwindcss'; */
+@theme {
+  --color-hgl-lucky-yellow: #F8E656;
+  --color-hgl-lucky-green: #00BF63;
+  --color-hgl-cloud: #F5F5F5;
+  --color-hgl-soft-black: #302F34;
+  --color-hgl-white: #FFFFFF;
+  --font-display: 'Bricolage Grotesque', 'Poppins', sans-serif;
+  --font-sans: 'Poppins', sans-serif;
+  --radius-hgl: 22px;
+  --radius-sticker: 34px;
+  --shadow-sticker: 14px 16px 0 rgba(48, 47, 52, 0.16);
+  --shadow-card: 8px 8px 0 #302F34;
+  --background-image-lucky-streak: linear-gradient(135deg, #F8E656 0%, #7DD86A 52%, #00BF63 100%);
+  --background-image-sunny-side: linear-gradient(160deg, #FFF6B8 0%, #F8E656 48%, #FFB547 100%);
+  --background-image-mint-fizz: linear-gradient(180deg, #E9FBF1 0%, #8EE6B8 55%, #00BF63 100%);
+  --background-image-midnight-clover: radial-gradient(120% 90% at 85% 8%, #00BF63 0%, #0F5A39 40%, #302F34 80%);
+  --background-image-clover-field: radial-gradient(60% 55% at 12% 10%, #F8E656 0%, rgba(248,230,86,0) 100%), radial-gradient(70% 65% at 95% 100%, #00BF63 0%, rgba(0,191,99,0) 100%), #F5F5F5;
+  --background-image-paper-sun: radial-gradient(circle at 50% 118%, #F8E656 0%, #FBF3B8 30%, #F5F5F5 62%);
+}

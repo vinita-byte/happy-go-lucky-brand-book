@@ -155,9 +155,9 @@ Colour versions
   mono-ink    One colour print, rubber stamps, tape.
 
 Minimum size
-  Horizontal 120 px wide on screen, 30 mm in print.
-  Stacked 64 px wide on screen, 18 mm in print.
-  Below that, use the clover mark or a favicon.
+  Horizontal 24 px tall on screen, 6 mm tall in print.
+  Stacked 64 px tall on screen, 18 mm tall in print.
+  Clover mark 16 px on screen. Below that, use a favicon.
 
 favicons     Four options, each as SVG, ICO and PNG at 16, 32, 48, 180, 192 and 512 px.
   A clover on yellow is the one live on the brand book site.
@@ -194,6 +194,11 @@ logo_kit = {"Happy Go Lucky Logo Kit/README.txt": LOGO_README.encode(), **logo_e
 fonts_kit = {f"Happy Go Lucky Fonts/{k}": v for k, v in font_files.items()}
 full = {"Happy Go Lucky Brand Kit/README.txt": LOGO_README.encode(), **logo_entries("Happy Go Lucky Brand Kit/")}
 full.update({f"Happy Go Lucky Brand Kit/fonts/{k}": v for k, v in font_files.items()})
+
+for f in ("DESIGN.md", "tokens.css", "tailwind-theme.css", "design-tokens.json"):
+    src = ROOT / "public" / f
+    if src.exists():  # run scripts/build-tokens.py first
+        full[f"Happy Go Lucky Brand Kit/design system/{f}"] = src.read_bytes()
 
 write_zip("hgl-logo-kit.zip", logo_kit)
 write_zip("hgl-fonts.zip", fonts_kit)

@@ -15,8 +15,11 @@ export default defineConfig(({ mode }) => {
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
     build: {
-      sourcemap: emitSourcemaps ? 'inline' : false,
+      // Source maps and unminified CSS ship to production on purpose: anyone inspecting
+      // the live site (devtools, design inspector extensions) sees the real styles and source.
+      sourcemap: emitSourcemaps ? 'inline' : true,
       minify: !emitSourcemaps,
+      cssMinify: false,
     },
     plugins: [
 react(),
@@ -454,27 +457,60 @@ function figmaLinkedPackageSourcemaps(): Plugin {
 /** Inlines public/llms-full.txt into #root as plain HTML so crawlers and AI fetchers see real content. React replaces it on mount. */
 function hglStaticContent(): Plugin {
   const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  // Inline markdown: `code`, **bold**, [text](url), bare https links
+  const inline = (v: string) =>
+    esc(v)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/(^|[\s(])(https:\/\/[^\s)<]+)/g, '$1<a href="$2">$2</a>')
+  const cells = (row: string) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
   return {
     name: 'hgl-static-content',
     transformIndexHtml(html) {
       const file = path.resolve(__dirname, 'public/llms-full.txt')
       if (!fs.existsSync(file)) return html
-      const out: string[] = []
-      let inList = false
-      for (const raw of fs.readFileSync(file, 'utf8').split('\n')) {
-        const line = raw.trim()
-        const isItem = line.startsWith('- ')
-        if (inList && !isItem) { out.push('</ul>'); inList = false }
+      const lines = fs.readFileSync(file, 'utf8').split('\n')
+      const out: string[] = [
+        '<nav aria-label="Machine readable editions"><p>Also available as <a href="/brand-book.md">Markdown</a>, <a href="/llms-full.txt">plain text</a>, <a href="/DESIGN.md">DESIGN.md</a>, <a href="/tokens.css">tokens.css</a> and <a href="/design-tokens.json">design tokens JSON</a>. Download everything: <a href="/downloads/hgl-brand-kit.zip">brand kit zip</a>.</p></nav>',
+      ]
+      let list: 'ul' | 'ol' | null = null
+      const closeList = () => { if (list) { out.push(`</${list}>`); list = null } }
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim()
+        if (line.startsWith('```')) {
+          closeList()
+          const code: string[] = []
+          while (++i < lines.length && !lines[i].trim().startsWith('```')) code.push(lines[i])
+          out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`)
+          continue
+        }
+        if (line.startsWith('|') && lines[i + 1]?.trim().match(/^\|[\s:|-]+\|$/)) {
+          closeList()
+          const head = cells(line)
+          i++
+          const rows: string[][] = []
+          while (lines[i + 1]?.trim().startsWith('|')) rows.push(cells(lines[++i]))
+          out.push(`<table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`)
+          continue
+        }
+        const ul = line.startsWith('- ')
+        const ol = /^\d+\.\s/.test(line)
+        if (list && !((list === 'ul' && ul) || (list === 'ol' && ol))) closeList()
         if (!line) continue
-        if (line.startsWith('### ')) out.push(`<h3>${esc(line.slice(4))}</h3>`)
-        else if (line.startsWith('## ')) out.push(`<h2>${esc(line.slice(3))}</h2>`)
-        else if (line.startsWith('# ')) out.push(`<h1>${esc(line.slice(2))}</h1>`)
-        else if (line.startsWith('> ')) out.push(`<p><strong>${esc(line.slice(2))}</strong></p>`)
-        else if (isItem) { if (!inList) { out.push('<ul>'); inList = true } out.push(`<li>${esc(line.slice(2))}</li>`) }
-        else out.push(`<p>${esc(line)}</p>`)
+        if (line === '---') out.push('<hr>')
+        else if (line.startsWith('### ')) out.push(`<h3>${inline(line.slice(4))}</h3>`)
+        else if (line.startsWith('## ')) out.push(`<h2>${inline(line.slice(3))}</h2>`)
+        else if (line.startsWith('# ')) out.push(`<h1>${inline(line.slice(2))}</h1>`)
+        else if (line.startsWith('> ')) out.push(`<blockquote><p>${inline(line.slice(2))}</p></blockquote>`)
+        else if (ul || ol) {
+          const tag = ul ? 'ul' : 'ol'
+          if (!list) { out.push(`<${tag}>`); list = tag }
+          out.push(`<li>${inline(line.replace(/^(-|\d+\.)\s+/, ''))}</li>`)
+        } else out.push(`<p>${inline(line)}</p>`)
       }
-      if (inList) out.push('</ul>')
-      return html.replace('<div id="root"></div>', `<div id="root"><main id="static-content" style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">${out.join('')}</main></div>`)
+      closeList()
+      return html.replace('<div id="root"></div>', `<div id="root"><main id="static-content" style="max-width:900px;margin:0 auto;padding:24px;font-family:Poppins,system-ui,sans-serif;color:#302F34;background:#F5F5F5">${out.join('')}</main></div>`)
     },
   }
 }

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 const palette = [
   { name: 'Lucky Yellow', hex: '#F8E656', role: 'Optimism · hero moments', className: 'bg-yellow' },
   { name: 'Lucky Green', hex: '#00BF63', role: 'Action · success · luck', className: 'bg-green' },
@@ -70,6 +71,31 @@ function SectionLabel({ number, children }: { number: string; children: React.Re
       <span>{number}</span>
       <p>{children}</p>
     </div>
+  )
+}
+
+function CopyButton({ label, text }: { label: string; text: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      const area = document.createElement('textarea')
+      area.value = text
+      area.style.position = 'fixed'
+      area.style.opacity = '0'
+      document.body.appendChild(area)
+      area.select()
+      document.execCommand('copy')
+      area.remove()
+    }
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1600)
+  }
+  return (
+    <button type="button" className={`copy-btn${copied ? ' done' : ''}`} onClick={copy} title={text}>
+      <span aria-live="polite">{copied ? 'Copied ✓' : label}</span>
+    </button>
   )
 }
 
@@ -217,7 +243,7 @@ function App() {
         <div className="palette">
           {palette.map((color) => (
             <article key={color.hex} className={color.className}>
-              <div className="color-top"><Clover /><span>{color.hex}</span></div>
+              <div className="color-top"><Clover /><CopyButton label={`${color.hex} · copy`} text={color.hex} /></div>
               <div><h3>{color.name}</h3><p>{color.role}</p></div>
             </article>
           ))}
@@ -284,6 +310,14 @@ function App() {
               <span>Fonts only</span><small>Bricolage Grotesque + Poppins · ZIP · 0.6 MB</small>
             </a>
           </div>
+          <div className="kit-dev">
+            <b>For developers and AI tools</b>
+            <a href={publicAsset('DESIGN.md')}>DESIGN.md</a>
+            <a href={publicAsset('tokens.css')}>tokens.css</a>
+            <a href={publicAsset('design-tokens.json')}>design-tokens.json</a>
+            <a href={publicAsset('tailwind-theme.css')}>Tailwind theme</a>
+            <a href={publicAsset('llms.txt')}>llms.txt</a>
+          </div>
         </div>
         {(['svg', 'png'] as const).map((ext) => (
           <div className="downloads" key={ext}>
@@ -334,6 +368,10 @@ function App() {
               <div className="gradient-meta">
                 <b>{g.name}</b><span>{g.use}</span>
                 <code>{g.css}</code>
+                <div className="copy-row">
+                  <CopyButton label="Copy CSS" text={`background: ${g.css};`} />
+                  <CopyButton label="Copy hex colours" text={[...new Set(g.css.match(/#[0-9A-Fa-f]{6}/g) ?? [])].join(', ')} />
+                </div>
               </div>
             </article>
           ))}

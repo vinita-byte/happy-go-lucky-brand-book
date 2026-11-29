@@ -155,6 +155,11 @@ section { padding: 100px 6vw; }
 .kit-buttons a::after { content: '↓'; position: absolute; }
 .kit-buttons a { position: relative; padding-right: 48px; }
 .kit-buttons a::after { right: 20px; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 20px; }
+.kit-dev { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1.5px solid rgba(245,245,245,.25); padding-top: 22px; font-size: 11px; }
+.kit-dev b { text-transform: uppercase; letter-spacing: .12em; margin-right: 8px; color: var(--yellow); }
+.kit-dev a { border: 1.5px solid rgba(245,245,245,.6); border-radius: 999px; padding: 7px 13px; font-weight: 700; }
+.kit-dev a:hover, .kit-dev a:focus-visible { background: var(--cloud); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .font-dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .font-dl a { border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 700; }
 .font-dl a::after { content: ' ↓'; }
@@ -193,6 +198,13 @@ section { padding: 100px 6vw; }
 .gradient-meta { padding: 16px 4px 0; display: grid; gap: 4px; }
 .gradient-meta b { font-size: 18px; }
 .gradient-meta span { font-size: 12px; font-weight: 600; }
+.copy-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.copy-btn { font: inherit; font-size: 11px; font-weight: 700; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 13px; cursor: pointer; transition: background .15s, color .15s; }
+.copy-btn:hover, .copy-btn:focus-visible { background: var(--ink); color: var(--yellow); }
+.color-top .copy-btn { color: inherit; border-color: currentColor; padding: 5px 11px; }
+.color-top .copy-btn:hover, .color-top .copy-btn:focus-visible { background: var(--ink); color: var(--cloud); border-color: var(--ink); }
+.bg-ink .color-top .copy-btn:hover { background: var(--cloud); color: var(--ink); border-color: var(--cloud); }
+.copy-btn.done { background: var(--green); border-color: var(--green); color: var(--ink); }
 .gradient-meta code { font-size: 10px; line-height: 1.5; color: #6a6a6e; word-break: break-word; margin-top: 6px; }
 .type-on-gradient { margin-top: 80px; border-top: 2px solid var(--ink); padding-top: 50px; display: grid; grid-template-columns: 1fr 1fr .9fr; gap: 5vw; }
 .type-on-gradient p:last-child { font-size: 13px; line-height: 1.7; }

@@ -25,6 +25,8 @@ Allow: /
 # AI-readable index
 # /llms.txt
 # /llms-full.txt
+# /DESIGN.md (design system)
+# /design-tokens.json
 
 User-agent: OAI-SearchBot
 Allow: /

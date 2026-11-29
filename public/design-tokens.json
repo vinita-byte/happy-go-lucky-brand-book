@@ -1,0 +1,319 @@
+{
+  "$description": "Happy Go Lucky design tokens. Source: https://happy-go-lucky-brand-book.vercel.app/",
+  "color": {
+    "lucky-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.902,
+          0.3373
+        ],
+        "hex": "#F8E656"
+      },
+      "$description": "Lucky Yellow. Joy, optimism and hero moments. Text on it: Soft Black."
+    },
+    "lucky-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.749,
+          0.3882
+        ],
+        "hex": "#00BF63"
+      },
+      "$description": "Lucky Green. Action, luck and success. Text on it: Soft Black, or white when contrast permits."
+    },
+    "cloud": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.9608,
+          0.9608
+        ],
+        "hex": "#F5F5F5"
+      },
+      "$description": "Cloud. Main backgrounds, cards and reading surfaces. Text on it: Soft Black."
+    },
+    "soft-black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1882,
+          0.1843,
+          0.2039
+        ],
+        "hex": "#302F34"
+      },
+      "$description": "Soft Black. Primary text, dark sections, outlines, icons and stamps."
+    },
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#FFFFFF"
+      },
+      "$description": "White. Logo fields and reverse text on Soft Black."
+    }
+  },
+  "gradient": {
+    "lucky-streak": {
+      "$type": "string",
+      "$value": "linear-gradient(135deg, #F8E656 0%, #7DD86A 52%, #00BF63 100%)",
+      "$description": "Lucky Streak. Use for: Launches, big news. Text colour: Soft Black."
+    },
+    "sunny-side": {
+      "$type": "string",
+      "$value": "linear-gradient(160deg, #FFF6B8 0%, #F8E656 48%, #FFB547 100%)",
+      "$description": "Sunny Side. Use for: Offers, festive posts. Text colour: Soft Black."
+    },
+    "mint-fizz": {
+      "$type": "string",
+      "$value": "linear-gradient(180deg, #E9FBF1 0%, #8EE6B8 55%, #00BF63 100%)",
+      "$description": "Mint Fizz. Use for: Product drops, gifts to self. Text colour: Soft Black."
+    },
+    "midnight-clover": {
+      "$type": "string",
+      "$value": "radial-gradient(120% 90% at 85% 8%, #00BF63 0%, #0F5A39 40%, #302F34 80%)",
+      "$description": "Midnight Clover. Use for: Night drops, limited editions. Text colour: Cloud."
+    },
+    "clover-field": {
+      "$type": "string",
+      "$value": "radial-gradient(60% 55% at 12% 10%, #F8E656 0%, rgba(248,230,86,0) 100%), radial-gradient(70% 65% at 95% 100%, #00BF63 0%, rgba(0,191,99,0) 100%), #F5F5F5",
+      "$description": "Clover Field. Use for: Carousels, quotes, reviews. Text colour: Soft Black."
+    },
+    "paper-sun": {
+      "$type": "string",
+      "$value": "radial-gradient(circle at 50% 118%, #F8E656 0%, #FBF3B8 30%, #F5F5F5 62%)",
+      "$description": "Paper Sun. Use for: Long reads, updates. Text colour: Soft Black."
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Bricolage Grotesque",
+          "Poppins",
+          "sans-serif"
+        ],
+        "$description": "Headlines, section titles, social posts, stamps and the logo wordmark. ExtraBold 800, width 75 to 80."
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Poppins",
+          "sans-serif"
+        ],
+        "$description": "Body copy, interface, prices, dates and terms. Weights 400 to 900."
+      }
+    },
+    "weight": {
+      "display": {
+        "$type": "fontWeight",
+        "$value": 800
+      },
+      "body": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "body-medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "label": {
+        "$type": "fontWeight",
+        "$value": 800
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontWeight": 800,
+        "fontSize": {
+          "value": 126,
+          "unit": "px"
+        },
+        "letterSpacing": {
+          "value": -4.41,
+          "unit": "px"
+        },
+        "lineHeight": 0.9
+      },
+      "$description": "Hero headline. font-variation-settings 'wdth' 80. Scales from 70px on small screens."
+    },
+    "post-headline": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontWeight": 800,
+        "fontSize": {
+          "value": 72,
+          "unit": "px"
+        },
+        "letterSpacing": {
+          "value": -1.44,
+          "unit": "px"
+        },
+        "lineHeight": 0.95
+      },
+      "$description": "Headline on a 1080px social post: at least 72px, width 75."
+    },
+    "post-support": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4
+      },
+      "$description": "Supporting line on a 1080px social post: at least 28px."
+    },
+    "intro": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontWeight": 500,
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.6
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontWeight": 800,
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "letterSpacing": {
+          "value": 1.92,
+          "unit": "px"
+        },
+        "lineHeight": 1.2
+      },
+      "$description": "Uppercase eyebrow and navigation labels."
+    }
+  },
+  "radius": {
+    "card": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      }
+    },
+    "sticker": {
+      "$type": "dimension",
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "border",
+      "$value": {
+        "color": "{color.soft-black}",
+        "width": {
+          "value": 2,
+          "unit": "px"
+        },
+        "style": "solid"
+      }
+    }
+  },
+  "shadow": {
+    "sticker": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#302F3429",
+        "offsetX": {
+          "value": 14,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "card": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{color.soft-black}",
+        "offsetX": {
+          "value": 8,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "duration": {
+    "interface": {
+      "$type": "duration",
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "Maximum for interface animation."
+    }
+  }
+}

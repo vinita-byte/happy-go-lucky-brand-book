@@ -22,6 +22,15 @@ Use this source when creating Happy Go Lucky designs, campaigns, product copy, p
 - [DXT document](brand-book.dxt): Custom portable text edition, not a standard DXT extension package.
 - [Visual brand book](./): Designed browser experience.
 
+## Design system (copy the look)
+
+- [DESIGN.md](DESIGN.md): One page recipe for colours, type, shapes, gradients, logo and motion. Give this to an AI design tool.
+- [tokens.css](tokens.css): CSS custom properties for every colour, gradient, font and radius.
+- [design-tokens.json](design-tokens.json): W3C Design Tokens (DTCG) for Figma Tokens Studio or Style Dictionary.
+- [tailwind-theme.css](tailwind-theme.css): Tailwind CSS v4 theme block.
+- [Brand kit](downloads/hgl-brand-kit.zip): Logos (SVG, PNG), favicons, fonts and the design system files in one zip.
+- [Share image](share-preview.png): 1200 x 630 preview used when the link is shared.
+
 ## Core identity
 
 - Slogan: Gift happy. Get lucky.
