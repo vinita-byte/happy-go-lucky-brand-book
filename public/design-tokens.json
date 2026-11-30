@@ -1,5 +1,5 @@
 {
-  "$description": "Happy Go Lucky design tokens. Source: https://happy-go-lucky-brand-book.vercel.app/",
+  "$description": "Happy Go Lucky design tokens. Source: https://brandbook.happygolucky.co.in/",
   "color": {
     "lucky-yellow": {
       "$type": "color",

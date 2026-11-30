@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
-SITE = "https://happy-go-lucky-brand-book.vercel.app"
+SITE = "https://brandbook.happygolucky.co.in"
 
 COLORS = [
     ("lucky-yellow", "Lucky Yellow", "#F8E656", "Joy, optimism and hero moments. Text on it: Soft Black."),

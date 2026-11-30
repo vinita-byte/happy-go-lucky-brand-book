@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/llms.txt</loc></url>
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/llms-full.txt</loc></url>
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/brand-book.md</loc></url>
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/DESIGN.md</loc></url>
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/tokens.css</loc></url>
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/design-tokens.json</loc></url>
-  <url><loc>https://happy-go-lucky-brand-book.vercel.app/brand-book.xml</loc></url>
+  <url><loc>https://brandbook.happygolucky.co.in/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://brandbook.happygolucky.co.in/llms.txt</loc></url>
+  <url><loc>https://brandbook.happygolucky.co.in/llms-full.txt</loc></url>
+  <url><loc>https://brandbook.happygolucky.co.in/brand-book.md</loc></url>
+  <url><loc>https://brandbook.happygolucky.co.in/DESIGN.md</loc></url>
+  <url><loc>https://brandbook.happygolucky.co.in/tokens.css</loc></url>
+  <url><loc>https://brandbook.happygolucky.co.in/design-tokens.json</loc></url>
+  <url><loc>https://brandbook.happygolucky.co.in/brand-book.xml</loc></url>
 </urlset>

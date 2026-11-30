@@ -31,4 +31,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://happy-go-lucky-brand-book.vercel.app/sitemap.xml
+Sitemap: https://brandbook.happygolucky.co.in/sitemap.xml

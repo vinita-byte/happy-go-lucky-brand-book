@@ -1,8 +1,8 @@
 # Happy Go Lucky design system
 
 Everything needed to recreate the Happy Go Lucky look in code, Figma, Canva or an AI design tool.
-Source: https://happy-go-lucky-brand-book.vercel.app/
-Full brand book (voice, copy, packaging): https://happy-go-lucky-brand-book.vercel.app/brand-book.md
+Source: https://brandbook.happygolucky.co.in/
+Full brand book (voice, copy, packaging): https://brandbook.happygolucky.co.in/brand-book.md
 
 ## Machine readable files
 
