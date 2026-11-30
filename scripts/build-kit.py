@@ -65,8 +65,8 @@ for svg in sorted((BRAND / "favicon").glob("favicon-*.svg")):
     fav_files[f"{stem}/{stem}.ico"] = ico.getvalue()
     fav_files[f"{stem}/{stem}.svg"] = svg.read_bytes()
 
-# The live favicon (option A) also ships as /favicon.ico for old browsers
-save(ROOT / "public" / "favicon.ico", fav_files["favicon-a-clover-yellow/favicon-a-clover-yellow.ico"])
+# The brand book's own tab icon (yellow star) is NOT the store clover, so this
+# script leaves public/favicon.* alone. Rebuild it with scripts/build-site-icon.py.
 
 # ---------- Fonts ----------
 font_files = {}
